@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Alan — Graphic Designer</title>
+  <meta name="description" content="John Alan is a creative and strategic Graphic Designer specializing in logo design, brand identity, and modern web visuals." />
+  <meta name="keywords" content="graphic designer, logo design, brand identity, web design, John Alan" />
+  <meta property="og:title" content="John Alan — Graphic Designer" />
+  <meta property="og:description" content="Creative and strategic design that builds strong visual identities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f4f0;
+      --accent: #c8ff00;
+      --gray: #1a1a1a;
+      --mid: #888;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.4s ease, width 0.3s, height 0.3s;
+      opacity: 0.5;
+    }
+    body:has(a:hover) .cursor-ring,
+    body:has(button:hover) .cursor-ring {
+      width: 60px; height: 60px;
+      opacity: 1;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 48px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+      backdrop-filter: blur(2px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(200,255,0,0.04) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(200,255,0,0.03) 0%, transparent 50%);
+    }
+    .hero-noise {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .hero-number {
+      position: absolute; right: 48px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(180px, 25vw, 380px);
+      color: rgba(255,255,255,0.02);
+      line-height: 1;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 12vw, 180px);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      color: var(--accent);
+    }
+    .hero-sub {
+      max-width: 520px;
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: none;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* Ticker */
+    .ticker {
+      background: var(--accent);
+      color: var(--black);
+      overflow: hidden;
+      padding: 14px 0;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-flex; gap: 60px;
+      animation: ticker 20s linear infinite;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+    }
+    .ticker-inner span { flex-shrink: 0; }
+
+    /* Sections */
+    section { padding: 120px 48px; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 60px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .section-label::after {
+      content: '';
+      height: 1px;
+      width: 60px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* About */
+    #about { background: var(--gray); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-left h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+    .about-left h2 em {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--accent);
+      font-weight: 300;
+    }
+    .about-right p {
+      font-size: 1rem;
+      color: rgba(245,244,240,0.75);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .about-right p:last-child { margin-bottom: 0; }
+    .about-stats {
+      display: flex; gap: 40px; margin-top: 48px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 4px;
+    }
+
+    /* Portfolio */
+    #portfolio { background: var(--black); }
+    .portfolio-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 60px;
+    }
+    .portfolio-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 88px);
+      line-height: 0.95;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .project-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: none;
+      background: var(--gray);
+    }
+    .project-card:nth-child(1) { grid-column: 1 / 3; aspect-ratio: unset; }
+    .project-card:nth-child(4) { grid-column: 2 / 4; aspect-ratio: unset; }
+    .project-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease, filter 0.5s ease;
+      filter: grayscale(20%);
+      display: block;
+    }
+    .project-card:hover img {
+      transform: scale(1.06);
+      filter: grayscale(0%);
+    }
+    .project-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.2) 50%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 32px;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+    .project-card:hover .project-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .project-cat {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .project-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      font-size: 0.82rem;
+      color: rgba(245,244,240,0.65);
+      line-height: 1.5;
+    }
+    .project-expand {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 16px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: none;
+      padding: 0;
+      font-family: 'DM Sans', sans-serif;
+      transition: gap 0.3s;
+    }
+    .project-expand:hover { gap: 16px; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--gray);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .modal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-info {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .modal-cat {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .modal-desc {
+      color: rgba(245,244,240,0.7);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .modal-close {
+      position: absolute; top: 24px; right: 24px;
+      background: none; border: 1px solid var(--border);
+      color: var(--white);
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      cursor: none;
+      transition: all 0.3s;
+    }
+    .modal-close:hover { background: var(--accent); color: var(--black); border-color: var(--accent); }
+    .modal-overlay { position: fixed; }
+
+    /* Services */
+    #services { background: var(--gray); }
+    .services-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 88px);
+      line-height: 0.95;
+      margin-bottom: 80px;
+    }
+    .services-list { list-style: none; }
+    .service-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s ease;
+    }
+    .service-item:first-child { border-top: 1px solid var(--border); }
+    .service-item:hover { padding: 32px 16px; }
+    .service-left {
+      display: flex; align-items: center; gap: 24px;
+    }
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--accent);
+      opacity: 0.5;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 56px);
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+    .service-item:hover .service-name { color: var(--accent); }
+    .service-arrow {
+      font-size: 1.5rem;
+      color: var(--mid);
+      transform: rotate(-45deg);
+      transition: all 0.3s;
+    }
+    .service-item:hover .service-arrow { color: var(--accent); transform: rotate(0deg); }
+
+    /* Skills */
+    #skills { background: var(--black); }
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .skills-left h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 88px);
+      line-height: 0.95;
+    }
+    .skills-left h2 em {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--accent);
+      font-weight: 300;
+    }
+    .skills-left p {
+      margin-top: 24px;
+      color: var(--mid);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .skills-right { display: flex; flex-direction: column; gap: 20px; }
+    .skill-row { display: flex; align-items: center; gap: 20px; }
+    .skill-label {
+      min-width: 160px;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .skill-bar {
+      flex: 1;
+      height: 2px;
+      background: rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-fill {
+      position: absolute; top: 0; left: 0;
+      height: 100%;
+      background: var(--accent);
+      width: 0;
+      transition: width 1.5s ease;
+    }
+    .skill-bar.animated .skill-fill { width: var(--pct); }
+    .skill-pct {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      color: var(--mid);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* Contact */
+    #contact { background: var(--gray); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+    }
+    .contact-left h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 88px);
+      line-height: 0.95;
+      margin-bottom: 32px;
+    }
+    .contact-left h2 em {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--accent);
+      font-weight: 300;
+    }
+    .contact-email {
+      font-size: 0.85rem;
+      color: var(--mid);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+    .contact-email-val {
+      font-size: 1rem;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      transition: border-color 0.3s;
+      display: inline-block;
+    }
+    .contact-email-val:hover { border-color: var(--accent); color: var(--accent); }
+    .social-links {
+      display: flex; gap: 16px;
+      margin-top: 48px;
+    }
+    .social-link {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+      cursor: none;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+    .form-group { position: relative; }
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 20px 20px 20px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+      resize: none;
+      outline: none;
+      cursor: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-textarea { min-height: 140px; }
+    .form-label {
+      position: absolute;
+      top: 20px; left: 20px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+    .form-input:focus ~ .form-label,
+    .form-input:not(:placeholder-shown) ~ .form-label,
+    .form-textarea:focus ~ .form-label,
+    .form-textarea:not(:placeholder-shown) ~ .form-label {
+      top: -10px; left: 12px;
+      font-size: 0.65rem;
+      background: var(--gray);
+      padding: 0 8px;
+      color: var(--accent);
+    }
+    .btn-submit {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      padding: 18px 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: none;
+      transition: all 0.3s;
+      align-self: flex-start;
+    }
+    .btn-submit:hover { background: var(--white); transform: translateY(-2px); }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      padding: 40px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--mid);
+      letter-spacing: 0.05em;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hamburger */
+    .nav-toggle { display: none; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      section { padding: 80px 24px; }
+      #hero { padding: 0 24px 60px; }
+      footer { padding: 32px 24px; }
+
+      .nav-links { display: none; }
+      .nav-toggle {
+        display: flex; flex-direction: column; gap: 5px;
+        background: none; border: none; cursor: pointer;
+      }
+      .nav-toggle span {
+        display: block; width: 24px; height: 1.5px;
+        background: var(--white);
+      }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .project-card:nth-child(1),
+      .project-card:nth-child(4) { grid-column: auto; aspect-ratio: 3/4; }
+      .skills-layout { grid-template-columns: 1fr; gap: 48px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+      .modal { grid-template-columns: 1fr; }
+      .modal img { max-height: 300px; }
+      .about-stats { flex-wrap: wrap; gap: 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#" class="nav-logo">JA<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-number">JA</div>
+    <p class="hero-tag">Available for Projects</p>
+    <h1 class="hero-title">John<br><em>Alan</em></h1>
+    <p class="hero-sub">Creative, strategic, and modern design that builds strong visual identities and leaves lasting impressions. Every pixel with purpose.</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>Logo Design</span><span>·</span>
+      <span>Brand Identity</span><span>·</span>
+      <span>Web Visuals</span><span>·</span>
+      <span>Social Media</span><span>·</span>
+      <span>Typography</span><span>·</span>
+      <span>UI/UX Design</span><span>·</span>
+      <span>Logo Design</span><span>·</span>
+      <span>Brand Identity</span><span>·</span>
+      <span>Web Visuals</span><span>·</span>
+      <span>Social Media</span><span>·</span>
+      <span>Typography</span><span>·</span>
+      <span>UI/UX Design</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <p class="section-label">About Me</p>
+    <div class="about-grid reveal">
+      <div class="about-left">
+        <h2>Design<br>with <em>Intent</em></h2>
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div>
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Years</div>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Dedicated</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <p>My name is John Alan, a creative and detail-driven Graphic Designer passionate about building strong visual identities that leave lasting impressions. I specialize in logo design, brand identity, and modern web visuals, helping businesses communicate clearly and confidently through design.</p>
+        <p>I believe great design is not just about aesthetics — it is about strategy, clarity, and impact. Every project I work on begins with understanding the brand's vision, audience, and goals. From there, I craft visuals that are clean, purposeful, and aligned with long-term growth.</p>
+        <p>My approach combines creativity with structure. I focus on strong typography, balanced layouts, and thoughtful color systems to create designs that feel modern and professional. Whether developing a brand from scratch or refining an existing identity, I ensure every detail contributes to a cohesive visual story.</p>
+        <p>I am committed to delivering high-quality work, maintaining clear communication, and meeting deadlines consistently. My goal is simple: to transform ideas into compelling visual experiences that elevate brands and build trust.</p>
+        <p>If you are looking for strategic, refined, and impactful design, I am ready to collaborate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <div class="portfolio-header reveal">
+      <h2 class="portfolio-title">Selected<br>Work</h2>
+    </div>
+    <div class="portfolio-grid reveal">
+
+      <div class="project-card" onclick="openModal(0)">
+        <img src="7261.jpg" alt="Matue — Artist Brand" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Brand Identity · Music</p>
+          <h3 class="project-name">Matue — Artist Brand</h3>
+          <p class="project-desc">A bold visual identity for musical artist Matue, combining street culture with dramatic typography and layered compositions.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(1)">
+        <img src="7259.jpg" alt="Gabriel Santos — Event Poster" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Social Media · Event</p>
+          <h3 class="project-name">Gabriel Santos Shows</h3>
+          <p class="project-desc">Dynamic event promotion poster featuring upcoming show dates with high-energy lighting effects and bold typography.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(2)">
+        <img src="7257.jpg" alt="Merchant Square Dental" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Web Design · Healthcare</p>
+          <h3 class="project-name">Merchant Square Dental</h3>
+          <p class="project-desc">Clean and professional infographic layout presenting dental services with a friendly, approachable visual system.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(3)">
+        <img src="7253.jpg" alt="Dental Clinic Flyer" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Print Design · Healthcare</p>
+          <h3 class="project-name">Dental Clinic Flyer</h3>
+          <p class="project-desc">Modern promotional flyer combining geometric photo layouts with vibrant teal brand color and clear typographic hierarchy.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(4)">
+        <img src="7251.jpg" alt="Madeline Hightower — Business Card" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Brand Identity · Business Card</p>
+          <h3 class="project-name">Madeline Hightower</h3>
+          <p class="project-desc">Charming vintage-inspired business card for a seamstress, balancing retro illustration with elegant script typography.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(5)">
+        <img src="7249.jpg" alt="Boutique Business Card" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Brand Identity · Fashion</p>
+          <h3 class="project-name">Boutique Brand Card</h3>
+          <p class="project-desc">Fashion-forward business card design with bold leopard print, hot pink bow accent, and elegant dark luxury aesthetic.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(6)">
+        <img src="7234.jpg" alt="Rimu Health Products" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Product Design · Beauty</p>
+          <h3 class="project-name">Rimu Health — Serum</h3>
+          <p class="project-desc">Elegant product photography and packaging design for a skincare serum, emphasizing clarity, trust, and premium positioning.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(7)">
+        <img src="7236.jpg" alt="BigBox Packaging" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Packaging · Branding</p>
+          <h3 class="project-name">BigBox Packaging</h3>
+          <p class="project-desc">Striking bold-orange product packaging system with clean typographic branding across multiple mockup perspectives.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(8)">
+        <img src="7232.jpg" alt="Brokian Business Cards" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Brand Identity · Cards</p>
+          <h3 class="project-name">Brokian Identity</h3>
+          <p class="project-desc">Modern brand identity with geometric abstract mark rendered across dark business cards with vivid multi-color palette.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(9)">
+        <img src="7230.jpg" alt="Newslyst Logo" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Logo Design · Tech</p>
+          <h3 class="project-name">Newslyst Logo</h3>
+          <p class="project-desc">Clean and clever logo design for a news platform, merging an "N" letterform with a signal/broadcast icon in electric blue.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(10)">
+        <img src="7228.jpg" alt="Laber Neurotech Brand" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Brand Identity · Tech/Health</p>
+          <h3 class="project-name">Laber Neurotech</h3>
+          <p class="project-desc">Full brand system for an AI neurotechnology company, bold green identity with scientific imagery and editorial layout.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openModal(11)">
+        <img src="7226.jpg" alt="Singapore Green Finance Centre" loading="lazy" />
+        <div class="project-overlay">
+          <p class="project-cat">Brand Identity · Finance</p>
+          <h3 class="project-name">Singapore Green Finance</h3>
+          <p class="project-desc">Prestigious brand identity for Singapore Green Finance Centre with embossed logo on dark paper and rich forest green palette.</p>
+          <button class="project-expand">View Project →</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <p class="section-label">What I Do</p>
+    <h2 class="services-title reveal">Services</h2>
+    <ul class="services-list">
+      <li class="service-item reveal">
+        <div class="service-left">
+          <span class="service-num">01</span>
+          <span class="service-name">Logo Design</span>
+        </div>
+        <span class="service-arrow">↗</span>
+      </li>
+      <li class="service-item reveal">
+        <div class="service-left">
+          <span class="service-num">02</span>
+          <span class="service-name">Brand Identity</span>
+        </div>
+        <span class="service-arrow">↗</span>
+      </li>
+      <li class="service-item reveal">
+        <div class="service-left">
+          <span class="service-num">03</span>
+          <span class="service-name">Web Design</span>
+        </div>
+        <span class="service-arrow">↗</span>
+      </li>
+      <li class="service-item reveal">
+        <div class="service-left">
+          <span class="service-num">04</span>
+          <span class="service-name">Social Media Graphics</span>
+        </div>
+        <span class="service-arrow">↗</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <p class="section-label">Expertise</p>
+    <div class="skills-layout reveal">
+      <div class="skills-left">
+        <h2>Tools &amp;<br><em>Skills</em></h2>
+        <p>Proficient across the full design ecosystem — from concept to delivery, with industry-standard tools and a strategic creative process.</p>
+      </div>
+      <div class="skills-right">
+        <div class="skill-row">
+          <span class="skill-label">Adobe Illustrator</span>
+          <div class="skill-bar" data-pct="95"><div class="skill-fill" style="--pct:95%"></div></div>
+          <span class="skill-pct">95</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Photoshop</span>
+          <div class="skill-bar" data-pct="90"><div class="skill-fill" style="--pct:90%"></div></div>
+          <span class="skill-pct">90</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Figma</span>
+          <div class="skill-bar" data-pct="85"><div class="skill-fill" style="--pct:85%"></div></div>
+          <span class="skill-pct">85</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Branding</span>
+          <div class="skill-bar" data-pct="95"><div class="skill-fill" style="--pct:95%"></div></div>
+          <span class="skill-pct">95</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">UI/UX</span>
+          <div class="skill-bar" data-pct="80"><div class="skill-fill" style="--pct:80%"></div></div>
+          <span class="skill-pct">80</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <p class="section-label">Get in Touch</p>
+    <div class="contact-layout reveal">
+      <div class="contact-left">
+        <h2>Let's<br><em>Create</em><br>Together</h2>
+        <div style="margin-top: 40px;">
+          <p class="contact-email">Email</p>
+          <a href="mailto:evritfashion@gmail.com" class="contact-email-val">evritfashion@gmail.com</a>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">in</a>
+          <a href="#" class="social-link" aria-label="Twitter">tw</a>
+          <a href="#" class="social-link" aria-label="Dribbble">dr</a>
+          <a href="#" class="social-link" aria-label="Behance">be</a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <input type="text" class="form-input" id="name" name="name" placeholder=" " required />
+          <label class="form-label" for="name">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" class="form-input" id="email" name="email" placeholder=" " required />
+          <label class="form-label" for="email">Your Email</label>
+        </div>
+        <div class="form-group">
+          <textarea class="form-textarea" id="message" name="message" placeholder=" " required></textarea>
+          <label class="form-label" for="message">Your Message</label>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">JOHN ALAN<span>.</span></div>
+    <p class="footer-copy">© 2025 John Alan. All rights reserved.</p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal" id="modal">
+      <img id="modal-img" src="" alt="" />
+      <div class="modal-info">
+        <p class="modal-cat" id="modal-cat"></p>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+    });
+    function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+      requestAnimationFrame(animRing);
+    }
+    animRing();
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => obs.observe(r));
+
+    // Skill bars
+    const skillObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('animated'); });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.skill-bar').forEach(b => skillObs.observe(b));
+
+    // Modal data
+    const projects = [
+      { img:'7261.jpg', cat:'Brand Identity · Music', title:'Matue — Artist Brand', desc:'A bold visual identity for musical artist Matue, combining street culture with dramatic typography and layered compositions that capture raw creative energy.' },
+      { img:'7259.jpg', cat:'Social Media · Event', title:'Gabriel Santos Shows', desc:'Dynamic event promotion poster featuring upcoming show dates in Maringá, Curitiba, and Minas Gerais with high-energy lighting effects and bold typographic layout.' },
+      { img:'7257.jpg', cat:'Web Design · Healthcare', title:'Merchant Square Dental', desc:'Clean and professional infographic layout presenting seven dental services with a friendly, approachable visual system using blue-green brand colors.' },
+      { img:'7253.jpg', cat:'Print Design · Healthcare', title:'Dental Clinic Flyer', desc:'Modern promotional flyer combining geometric diamond-cut photo layouts with vibrant teal brand color and a clear typographic hierarchy to attract new patients.' },
+      { img:'7251.jpg', cat:'Brand Identity · Business Card', title:'Madeline Hightower', desc:'Charming vintage-inspired business card design for a seamstress, balancing retro illustration with elegant script typography on a clean linen-textured background.' },
+      { img:'7249.jpg', cat:'Brand Identity · Fashion', title:'Boutique Brand Card', desc:'Fashion-forward business card design featuring bold leopard print pattern, hot pink ribbon bow accent, and elegant dark luxury aesthetic for a clothing boutique.' },
+      { img:'7234.jpg', cat:'Product Design · Beauty', title:'Rimu Health — Brightening Serum', desc:'Elegant product photography and packaging design for a Arbutin + Hyaluronic Acid brightening serum. Clean, minimal composition emphasizing clinical trust and premium beauty positioning.' },
+      { img:'7236.jpg', cat:'Packaging · Branding', title:'BigBox Packaging System', desc:'Striking bold-orange product packaging system with clean typographic branding and technical spec details across multiple mockup perspectives for a complete brand identity.' },
+      { img:'7232.jpg', cat:'Brand Identity · Cards', title:'Brokian Brand Identity', desc:'Modern and vibrant brand identity for Brokian featuring a geometric abstract mark in vivid multi-color palette, rendered across dark premium business cards.' },
+      { img:'7230.jpg', cat:'Logo Design · Tech', title:'Newslyst Logo Design', desc:'Clean and conceptually clever logo for a news aggregation platform, merging an "N" letterform with a signal broadcast icon in a confident electric blue palette.' },
+      { img:'7228.jpg', cat:'Brand Identity · Tech/Health', title:'Laber AI Neurotech', desc:'Comprehensive brand system for an AI-powered neurotechnology research company. Bold neon green identity paired with scientific 3D imagery and dynamic editorial layouts.' },
+      { img:'7226.jpg', cat:'Brand Identity · Finance', title:'Singapore Green Finance Centre', desc:'Prestigious brand identity featuring an intricate embossed geometric logo on deep forest green, applied across print and digital touchpoints for a major sustainable finance institution.' },
+    ];
+
+    function openModal(i) {
+      const p = projects[i];
+      document.getElementById('modal-img').src = p.img;
+      document.getElementById('modal-img').alt = p.title;
+      document.getElementById('modal-cat').textContent = p.cat;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+    }
+    function closeModalBtn() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#c8ff00';
+      setTimeout(() => { btn.textContent = 'Send Message →'; e.target.reset(); }, 3000);
+    }
+  </script>
+</body>
+</html>
